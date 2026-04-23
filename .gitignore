@@ -1,0 +1,21 @@
+# Xcode
+*.xcuserstate
+*.xcuserdatad/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Swift Package Manager
+.build/
+*.resolved
+
+# Fastlane (si utilisé plus tard)
+fastlane/report.xml
+fastlane/Preview.html
