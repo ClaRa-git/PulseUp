@@ -45,13 +45,19 @@ struct WeeklyBarChart: View {
 }
 
 #Preview {
-    let mockData = (0..<7).map { i in
+    WeeklyBarChartPreview()
+}
+
+private struct WeeklyBarChartPreview: View {
+    private let mockData = (0..<7).map { i in
         DailyScorePoint(
             date: Calendar.current.date(byAdding: .day, value: i - 6, to: Date()) ?? Date(),
             score: Int.random(in: 30...95),
             isToday: i == 6
         )
     }
-    WeeklyBarChart(data: mockData)
-        .padding()
+    var body: some View {
+        WeeklyBarChart(data: mockData)
+            .padding()
+    }
 }
