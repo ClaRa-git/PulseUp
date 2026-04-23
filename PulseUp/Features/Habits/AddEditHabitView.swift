@@ -1,5 +1,6 @@
 
 import SwiftUI
+import SwiftData
 
 struct AddEditHabitView: View {
     @Environment(\.dismiss) private var dismiss

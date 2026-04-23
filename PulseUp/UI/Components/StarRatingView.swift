@@ -38,10 +38,16 @@ struct StarRatingReadOnly: View {
 }
 
 #Preview {
-    @Previewable @State var rating = 3
-    VStack(spacing: Spacing.lg) {
-        StarRatingView(rating: $rating, color: .sleepColor)
-        StarRatingReadOnly(rating: 4)
+    StarRatingPreview()
+}
+
+private struct StarRatingPreview: View {
+    @State private var rating = 3
+    var body: some View {
+        VStack(spacing: Spacing.lg) {
+            StarRatingView(rating: $rating, color: .sleepColor)
+            StarRatingReadOnly(rating: 4)
+        }
+        .padding()
     }
-    .padding()
 }
