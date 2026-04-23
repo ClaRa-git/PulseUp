@@ -46,8 +46,34 @@ final class DashboardViewModel {
         loadTasks(for: today)
         loadWeeklyScores()
         computeScore()
-
+        persistScore()
         lastUpdated = Date()
+    }
+    
+    private func persistScore() {
+        let today = Calendar.current.startOfDay(for: Date())
+
+        // Fetch ou création du DailyScore du jour
+        let descriptor = FetchDescriptor<DailyScore>(
+            predicate: #Predicate { $0.date == today }
+        )
+        let existing = (try? modelContext.fetch(descriptor))?.first
+
+        let score = existing ?? {
+            let s = DailyScore(date: today)
+            modelContext.insert(s)
+            return s
+        }()
+
+        score.globalScore       = globalScore
+        score.habitScore        = habitScore
+        score.workoutScore      = workoutScore
+        score.sleepScore        = sleepScore
+        score.productivityScore = productivityScore
+        score.energyScore       = energyScore
+        score.computedAt        = Date()
+
+        try? modelContext.save()
     }
 
     private func loadHabits(for date: Date) {
