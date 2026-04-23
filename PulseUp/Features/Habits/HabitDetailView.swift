@@ -48,6 +48,7 @@ struct HabitDetailView: View {
         }
         .background(Color.appBg)
         .navigationTitle(habit.name)
+        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -58,6 +59,17 @@ struct HabitDetailView: View {
                 }
             }
         }
+        #else
+        .toolbar {
+            ToolbarItem {
+                Button {
+                    showEditSheet = true
+                } label: {
+                    Image(systemName: "pencil")
+                }
+            }
+        }
+        #endif
         .sheet(isPresented: $showEditSheet) {
             AddEditHabitView(viewModel: viewModel, habitToEdit: habit)
         }

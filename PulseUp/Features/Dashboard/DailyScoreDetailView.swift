@@ -46,7 +46,9 @@ struct DailyScoreDetailView: View {
             .padding(.bottom, Spacing.xl)
         }
         .navigationTitle("Score du jour")
+        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        #endif
         .background(Color.appBg)
     }
 

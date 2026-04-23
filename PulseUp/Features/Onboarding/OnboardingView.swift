@@ -69,7 +69,15 @@ struct OnboardingView: View {
                             .tag(index)
                     }
                 }
-                .tabViewStyle(.page(indexDisplayMode: .never))
+                TabView(selection: $currentPage) {
+                    ForEach(pages.indices, id: \.self) { index in
+                        OnboardingPageView(page: pages[index])
+                            .tag(index)
+                    }
+                }
+                #if os(iOS)
+                .tabViewStyle(.page)
+                #endif
                 .animation(.spring(duration: 0.4), value: currentPage)
 
                 // Indicateurs + boutons

@@ -82,10 +82,6 @@
 		7D7B54842F9A0AD6002E3643 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7B54412F9A0AD6002E3643 /* WorkoutSession.swift */; };
 		7DCC62782F9A15510086602C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DCC62772F9A15510086602C /* RootView.swift */; };
 		7DD1CA8C2F9A21A100DCAE0E /* cahier_des_charges.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 7DD1CA8A2F9A21A100DCAE0E /* cahier_des_charges.pdf */; };
-		7DD1CA942F9A222500DCAE0E /* HabitServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DD1CA8D2F9A222500DCAE0E /* HabitServiceTests.swift */; };
-		7DD1CA952F9A222500DCAE0E /* ScoreServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DD1CA8E2F9A222500DCAE0E /* ScoreServiceTests.swift */; };
-		7DD1CA962F9A222500DCAE0E /* SleepServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DD1CA8F2F9A222500DCAE0E /* SleepServiceTests.swift */; };
-		7DD1CA972F9A222500DCAE0E /* DashboardUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DD1CA912F9A222500DCAE0E /* DashboardUITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -177,10 +173,6 @@
 		7D7B54412F9A0AD6002E3643 /* WorkoutSession.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
 		7DCC62772F9A15510086602C /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		7DD1CA8A2F9A21A100DCAE0E /* cahier_des_charges.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = cahier_des_charges.pdf; sourceTree = "<group>"; };
-		7DD1CA8D2F9A222500DCAE0E /* HabitServiceTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HabitServiceTests.swift; sourceTree = "<group>"; };
-		7DD1CA8E2F9A222500DCAE0E /* ScoreServiceTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScoreServiceTests.swift; sourceTree = "<group>"; };
-		7DD1CA8F2F9A222500DCAE0E /* SleepServiceTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SleepServiceTests.swift; sourceTree = "<group>"; };
-		7DD1CA912F9A222500DCAE0E /* DashboardUITests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DashboardUITests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -219,6 +211,7 @@
 				7D7B53CC2F99FF60002E3643 /* PulseUp */,
 				7D1E10702F9A23130039DB6D /* PulseUpTests */,
 				7D7B53CB2F99FF60002E3643 /* Products */,
+				7DCB713E2F9A3A8D00EC91AA /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -477,39 +470,19 @@
 			path = Core;
 			sourceTree = "<group>";
 		};
+		7DCB713E2F9A3A8D00EC91AA /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
 		7DD1CA8B2F9A21A100DCAE0E /* Documentation */ = {
 			isa = PBXGroup;
 			children = (
 				7DD1CA8A2F9A21A100DCAE0E /* cahier_des_charges.pdf */,
 			);
 			path = Documentation;
-			sourceTree = "<group>";
-		};
-		7DD1CA902F9A222500DCAE0E /* PulseUpTests */ = {
-			isa = PBXGroup;
-			children = (
-				7DD1CA8D2F9A222500DCAE0E /* HabitServiceTests.swift */,
-				7DD1CA8E2F9A222500DCAE0E /* ScoreServiceTests.swift */,
-				7DD1CA8F2F9A222500DCAE0E /* SleepServiceTests.swift */,
-			);
-			path = PulseUpTests;
-			sourceTree = "<group>";
-		};
-		7DD1CA922F9A222500DCAE0E /* PulseUpUITests */ = {
-			isa = PBXGroup;
-			children = (
-				7DD1CA912F9A222500DCAE0E /* DashboardUITests.swift */,
-			);
-			path = PulseUpUITests;
-			sourceTree = "<group>";
-		};
-		7DD1CA932F9A222500DCAE0E /* Tests */ = {
-			isa = PBXGroup;
-			children = (
-				7DD1CA902F9A222500DCAE0E /* PulseUpTests */,
-				7DD1CA922F9A222500DCAE0E /* PulseUpUITests */,
-			);
-			path = Tests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -630,7 +603,6 @@
 				7D7B54522F9A0AD6002E3643 /* HabitsView.swift in Sources */,
 				7D7B54592F9A0AD6002E3643 /* AddTaskView.swift in Sources */,
 				7D7B545C2F9A0AD6002E3643 /* HealthKitSettingsView.swift in Sources */,
-				7DD1CA952F9A222500DCAE0E /* ScoreServiceTests.swift in Sources */,
 				7D7B54532F9A0AD6002E3643 /* HabitsViewModel.swift in Sources */,
 				7D7B546C2F9A0AD6002E3643 /* IconColorPicker.swift in Sources */,
 				7D7B54692F9A0AD6002E3643 /* WeeklyBarChart.swift in Sources */,
@@ -655,10 +627,8 @@
 				7D7B54492F9A0AD6002E3643 /* ScoreService.swift in Sources */,
 				7D7B547D2F9A0AD6002E3643 /* DailyScore.swift in Sources */,
 				7D7B54772F9A0AD6002E3643 /* HabitFrequency.swift in Sources */,
-				7DD1CA962F9A222500DCAE0E /* SleepServiceTests.swift in Sources */,
 				7D7B547A2F9A0AD6002E3643 /* Color+Hex.swift in Sources */,
 				7D7B54612F9A0AD6002E3643 /* SleepEnergyView.swift in Sources */,
-				7DD1CA972F9A222500DCAE0E /* DashboardUITests.swift in Sources */,
 				7D7B54482F9A0AD6002E3643 /* NotificationService.swift in Sources */,
 				7D7B54842F9A0AD6002E3643 /* WorkoutSession.swift in Sources */,
 				7D7B545F2F9A0AD6002E3643 /* SettingsView.swift in Sources */,
@@ -687,7 +657,6 @@
 				7D7B544E2F9A0AD6002E3643 /* DashboardView.swift in Sources */,
 				7D7B54812F9A0AD6002E3643 /* SleepEntry.swift in Sources */,
 				7D7B545D2F9A0AD6002E3643 /* NotificationsSettingsView.swift in Sources */,
-				7DD1CA942F9A222500DCAE0E /* HabitServiceTests.swift in Sources */,
 				7D7B54702F9A0AD6002E3643 /* ScoreRingView.swift in Sources */,
 				7D7B53CE2F99FF60002E3643 /* PulseUpApp.swift in Sources */,
 				7D7B544F2F9A0AD6002E3643 /* DashboardViewModel.swift in Sources */,

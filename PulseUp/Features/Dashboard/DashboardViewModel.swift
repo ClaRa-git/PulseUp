@@ -147,15 +147,15 @@ final class DashboardViewModel {
 
     // MARK: - Score global
     private func computeScore() {
-        globalScore = Int(
-            Double(habitScore)       * 0.30 +
-            Double(workoutScore)     * 0.25 +
-            Double(sleepScore)       * 0.20 +
-            Double(productivityScore)* 0.15 +
-            Double(energyScore)      * 0.10
-        )
-    }
+        let habitsPart = Double(habitScore) * 0.30
+        let workoutPart = Double(workoutScore) * 0.25
+        let sleepPart = Double(sleepScore) * 0.20
+        let productivityPart = Double(productivityScore) * 0.15
+        let energyPart = Double(energyScore) * 0.10
 
+        let total = habitsPart + workoutPart + sleepPart + productivityPart + energyPart
+        globalScore = Int(total.rounded())
+    }
     // MARK: - Scores de la semaine (7 derniers jours)
     private func loadWeeklyScores() {
         let calendar = Calendar.current
