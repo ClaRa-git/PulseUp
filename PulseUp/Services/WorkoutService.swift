@@ -1,4 +1,3 @@
-
 import Foundation
 import SwiftData
 
@@ -30,10 +29,10 @@ final class WorkoutService {
             durationMinutes: durationMinutes,
             intensityLevel: intensityLevel
         )
-        session.startDate          = startDate
-        session.estimatedCalories  = estimatedCalories
-        session.note               = note
-        session.source             = source
+        session.startDate = startDate
+        session.estimatedCalories = estimatedCalories
+        session.note = note
+        session.source = source
         context.insert(session)
         save()
         return session
@@ -48,12 +47,12 @@ final class WorkoutService {
         estimatedCalories: Int? = nil,
         note: String? = nil
     ) {
-        if let activityType      { session.activityType     = activityType }
-        if let durationMinutes   { session.durationMinutes  = durationMinutes }
-        if let intensityLevel    { session.intensityLevel   = intensityLevel }
-        if let startDate         { session.startDate        = startDate }
+        if let activityType { session.activityType = activityType }
+        if let durationMinutes { session.durationMinutes = durationMinutes }
+        if let intensityLevel { session.intensityLevel = intensityLevel }
+        if let startDate { session.startDate = startDate }
         if let estimatedCalories { session.estimatedCalories = estimatedCalories }
-        if let note              { session.note             = note }
+        if let note { session.note = note }
         save()
     }
 
@@ -74,7 +73,7 @@ final class WorkoutService {
     /// Séances du jour (minuit → minuit).
     func fetchSessions(for date: Date) throws -> [WorkoutSession] {
         let start = Calendar.current.startOfDay(for: date)
-        let end   = Calendar.current.date(byAdding: .day, value: 1, to: start)!
+        let end = Calendar.current.date(byAdding: .day, value: 1, to: start)!
         let descriptor = FetchDescriptor<WorkoutSession>(
             predicate: #Predicate { $0.startDate >= start && $0.startDate < end }
         )
@@ -90,7 +89,7 @@ final class WorkoutService {
         return try context.fetch(descriptor)
     }
 
-    // MARK: - Agrégation (utilisé par ScoreService)
+    // MARK: - Agrégation
 
     /// Score sport pour une journée (0-100).
     /// Formule : 1 séance = 60 pts de base + bonus intensité moyenne.

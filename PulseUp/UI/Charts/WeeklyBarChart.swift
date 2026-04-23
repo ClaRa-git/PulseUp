@@ -43,20 +43,17 @@ struct WeeklyBarChart: View {
     }
 }
 
-#Preview {
-    WeeklyBarChartPreview()
-}
-
-private struct WeeklyBarChartPreview: View {
-    private let mockData = (0..<7).map { i in
-        DailyScorePoint(
-            date: Calendar.current.date(byAdding: .day, value: i - 6, to: Date()) ?? Date(),
-            score: Int.random(in: 30...95),
-            isToday: i == 6
-        )
-    }
-    var body: some View {
-        WeeklyBarChart(data: mockData)
-            .padding()
+struct WeeklyBarChart_Previews: PreviewProvider {
+    static var previews: some View {
+        WeeklyBarChart(data: [
+            DailyScorePoint(date: Calendar.current.date(byAdding: .day, value: -6, to: Date())!, score: 45, isToday: false),
+            DailyScorePoint(date: Calendar.current.date(byAdding: .day, value: -5, to: Date())!, score: 60, isToday: false),
+            DailyScorePoint(date: Calendar.current.date(byAdding: .day, value: -4, to: Date())!, score: 72, isToday: false),
+            DailyScorePoint(date: Calendar.current.date(byAdding: .day, value: -3, to: Date())!, score: 55, isToday: false),
+            DailyScorePoint(date: Calendar.current.date(byAdding: .day, value: -2, to: Date())!, score: 80, isToday: false),
+            DailyScorePoint(date: Calendar.current.date(byAdding: .day, value: -1, to: Date())!, score: 68, isToday: false),
+            DailyScorePoint(date: Date(), score: 84, isToday: true)
+        ])
+        .padding()
     }
 }

@@ -1,4 +1,3 @@
-
 import Foundation
 import SwiftData
 
@@ -24,9 +23,9 @@ final class SleepService {
         source: String = "manual"
     ) -> SleepEntry {
         let entry = SleepEntry(date: date, hoursSlept: hoursSlept, qualityRating: qualityRating)
-        entry.bedTime   = bedTime
-        entry.wakeTime  = wakeTime
-        entry.source    = source
+        entry.bedTime = bedTime
+        entry.wakeTime = wakeTime
+        entry.source = source
         context.insert(entry)
         save()
         return entry
@@ -39,9 +38,9 @@ final class SleepService {
         bedTime: Date? = nil,
         wakeTime: Date? = nil
     ) {
-        if let hoursSlept     { entry.hoursSlept    = hoursSlept }
-        if let qualityRating  { entry.qualityRating = qualityRating }
-        entry.bedTime  = bedTime
+        if let hoursSlept { entry.hoursSlept = hoursSlept }
+        if let qualityRating { entry.qualityRating = qualityRating }
+        entry.bedTime = bedTime
         entry.wakeTime = wakeTime
         save()
     }
@@ -70,7 +69,11 @@ final class SleepService {
     // MARK: - EnergyEntry CRUD
 
     @discardableResult
-    func createEnergyEntry(date: Date = .now, level: Int, note: String? = nil) -> EnergyEntry {
+    func createEnergyEntry(
+        date: Date = .now,
+        level: Int,
+        note: String? = nil
+    ) -> EnergyEntry {
         let entry = EnergyEntry(date: date, level: level)
         entry.note = note
         context.insert(entry)
@@ -78,9 +81,13 @@ final class SleepService {
         return entry
     }
 
-    func updateEnergyEntry(_ entry: EnergyEntry, level: Int, note: String? = nil) {
+    func updateEnergyEntry(
+        _ entry: EnergyEntry,
+        level: Int,
+        note: String? = nil
+    ) {
         entry.level = level
-        entry.note  = note
+        entry.note = note
         save()
     }
 
@@ -98,13 +105,13 @@ final class SleepService {
         return try context.fetch(descriptor).first
     }
 
-    // MARK: - Scores (utilisés par ScoreService)
+    // MARK: - Scores
 
     /// Score sommeil pour une journée (0-100).
     /// Formule : (heures / 8.0 * 60) + (qualité / 5.0 * 40), neutre 50 si pas de données.
     func sleepScore(for date: Date) throws -> Int {
         guard let entry = try fetchSleepEntry(for: date) else { return 50 }
-        let hoursPart   = min(60, (entry.hoursSlept / 8.0) * 60)
+        let hoursPart = min(60, (entry.hoursSlept / 8.0) * 60)
         let qualityPart = (Double(entry.qualityRating) / 5.0) * 40
         return min(100, Int(hoursPart + qualityPart))
     }
@@ -120,7 +127,7 @@ final class SleepService {
     /// Moyenne des heures de sommeil sur une plage.
     func averageHoursSlept(from start: Date, to end: Date) throws -> Double {
         let startDay = Calendar.current.startOfDay(for: start)
-        let endDay   = Calendar.current.startOfDay(for: end)
+        let endDay = Calendar.current.startOfDay(for: end)
         let descriptor = FetchDescriptor<SleepEntry>(
             predicate: #Predicate { $0.date >= startDay && $0.date <= endDay }
         )
@@ -132,7 +139,7 @@ final class SleepService {
     /// Moyenne du niveau d'énergie sur une plage.
     func averageEnergyLevel(from start: Date, to end: Date) throws -> Double {
         let startDay = Calendar.current.startOfDay(for: start)
-        let endDay   = Calendar.current.startOfDay(for: end)
+        let endDay = Calendar.current.startOfDay(for: end)
         let descriptor = FetchDescriptor<EnergyEntry>(
             predicate: #Predicate { $0.date >= startDay && $0.date <= endDay }
         )
