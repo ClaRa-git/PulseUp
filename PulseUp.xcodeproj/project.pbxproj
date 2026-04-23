@@ -81,6 +81,7 @@
 		7D7B54832F9A0AD6002E3643 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7B54402F9A0AD6002E3643 /* UserProfile.swift */; };
 		7D7B54842F9A0AD6002E3643 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7B54412F9A0AD6002E3643 /* WorkoutSession.swift */; };
 		7DCC62782F9A15510086602C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DCC62772F9A15510086602C /* RootView.swift */; };
+		7DD1CA8C2F9A21A100DCAE0E /* cahier_des_charges.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 7DD1CA8A2F9A21A100DCAE0E /* cahier_des_charges.pdf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -171,6 +172,7 @@
 		7D7B54402F9A0AD6002E3643 /* UserProfile.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
 		7D7B54412F9A0AD6002E3643 /* WorkoutSession.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
 		7DCC62772F9A15510086602C /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		7DD1CA8A2F9A21A100DCAE0E /* cahier_des_charges.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = cahier_des_charges.pdf; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -205,9 +207,11 @@
 		7D7B53C12F99FF60002E3643 = {
 			isa = PBXGroup;
 			children = (
+				7DD1CA8B2F9A21A100DCAE0E /* Documentation */,
 				7D7B53CC2F99FF60002E3643 /* PulseUp */,
 				7D1E10702F9A23130039DB6D /* PulseUpTests */,
 				7D7B53CB2F99FF60002E3643 /* Products */,
+				7DCB713E2F9A3A8D00EC91AA /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -466,6 +470,21 @@
 			path = Core;
 			sourceTree = "<group>";
 		};
+		7DCB713E2F9A3A8D00EC91AA /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+		7DD1CA8B2F9A21A100DCAE0E /* Documentation */ = {
+			isa = PBXGroup;
+			children = (
+				7DD1CA8A2F9A21A100DCAE0E /* cahier_des_charges.pdf */,
+			);
+			path = Documentation;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -554,6 +573,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7DD1CA8C2F9A21A100DCAE0E /* cahier_des_charges.pdf in Resources */,
 				7D7B53D62F99FF61002E3643 /* Preview Assets.xcassets in Resources */,
 				7D7B53D22F99FF61002E3643 /* Assets.xcassets in Resources */,
 			);

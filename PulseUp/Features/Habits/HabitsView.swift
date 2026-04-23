@@ -23,8 +23,11 @@ struct HabitsView: View {
                 }
             }
             .navigationTitle("Habitudes")
+            #if os(iOS)
             .navigationBarTitleDisplayMode(.large)
+            #endif
             .toolbar {
+                #if os(iOS)
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         vm.showAddHabit = true
@@ -34,6 +37,17 @@ struct HabitsView: View {
                             .foregroundStyle(Color.brand)
                     }
                 }
+                #else
+                ToolbarItem {
+                    Button {
+                        vm.showAddHabit = true
+                    } label: {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.titleMd)
+                            .foregroundStyle(Color.brand)
+                    }
+                }
+                #endif
             }
             .sheet(isPresented: Binding(
                 get: { vm.showAddHabit },

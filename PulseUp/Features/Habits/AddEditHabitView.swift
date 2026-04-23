@@ -76,12 +76,21 @@ struct AddEditHabitView: View {
             }
             .background(Color.appBg)
             .navigationTitle(isEditing ? "Modifier l'habitude" : "Nouvelle habitude")
+            #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
+            #endif
             .toolbar {
+                #if os(iOS)
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Annuler") { dismiss() }
                         .foregroundStyle(.secondary)
                 }
+                #else
+                ToolbarItem {
+                    Button("Annuler") { dismiss() }
+                        .foregroundStyle(.secondary)
+                }
+                #endif
             }
             .onAppear { prefillIfEditing() }
         }

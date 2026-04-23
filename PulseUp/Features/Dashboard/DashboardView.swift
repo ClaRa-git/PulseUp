@@ -32,8 +32,11 @@ struct DashboardView: View {
             }
             .background(Color.appBg)
             .navigationTitle("PulseUp")
+            #if os(iOS)
             .navigationBarTitleDisplayMode(.large)
+            #endif
             .toolbar {
+                #if os(iOS)
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         Task { await vm.loadDashboard() }
@@ -42,6 +45,16 @@ struct DashboardView: View {
                             .font(.bodyMd)
                     }
                 }
+                #else
+                ToolbarItem {
+                    Button {
+                        Task { await vm.loadDashboard() }
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
+                            .font(.bodyMd)
+                    }
+                }
+                #endif
             }
             .task {
                 if viewModel == nil {

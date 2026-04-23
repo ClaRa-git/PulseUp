@@ -17,14 +17,15 @@ struct StarRatingView: View {
                     .animation(.spring(duration: 0.2), value: rating)
                     .onTapGesture {
                         guard !isReadOnly else { return }
-                        withAnimation { rating = index }
+                        withAnimation {
+                            rating = index
+                        }
                     }
             }
         }
     }
 }
 
-// Version lecture seule (pour les listes)
 struct StarRatingReadOnly: View {
     let rating: Int
     var maxRating: Int = 5
@@ -32,8 +33,13 @@ struct StarRatingReadOnly: View {
     var size: CGFloat = 14
 
     var body: some View {
-        StarRatingView(rating: .constant(rating), maxRating: maxRating,
-                       color: color, size: size, isReadOnly: true)
+        StarRatingView(
+            rating: .constant(rating),
+            maxRating: maxRating,
+            color: color,
+            size: size,
+            isReadOnly: true
+        )
     }
 }
 

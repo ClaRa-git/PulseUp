@@ -1,4 +1,3 @@
-
 import SwiftUI
 import Charts
 
@@ -27,7 +26,7 @@ struct WeeklyBarChart: View {
         }
         .chartYScale(domain: 0...100)
         .chartYAxis {
-            AxisMarks(values: [0, 25, 50, 75, 100]) { value in
+            AxisMarks(values: [0, 25, 50, 75, 100]) { _ in
                 AxisGridLine(stroke: StrokeStyle(dash: [4]))
                     .foregroundStyle(Color.secondary.opacity(0.2))
                 AxisValueLabel()
