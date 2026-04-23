@@ -5,7 +5,6 @@ import SwiftData
 @Observable
 final class DashboardViewModel {
 
-    // MARK: - État UI
     var globalScore: Int = 0
     var habitScore: Int = 0
     var workoutScore: Int = 0
@@ -27,14 +26,12 @@ final class DashboardViewModel {
     var isLoading: Bool = false
     var lastUpdated: Date = Date()
 
-    // MARK: - Dépendances (injectées depuis AppEnvironment)
     private let modelContext: ModelContext
 
     init(modelContext: ModelContext) {
         self.modelContext = modelContext
     }
 
-    // MARK: - Chargement
     @MainActor
     func loadDashboard() async {
         isLoading = true
@@ -53,7 +50,6 @@ final class DashboardViewModel {
         lastUpdated = Date()
     }
 
-    // MARK: - Habitudes
     private func loadHabits(for date: Date) {
         let descriptor = FetchDescriptor<Habit>(
             predicate: #Predicate { !$0.isArchived }
@@ -81,7 +77,6 @@ final class DashboardViewModel {
         return habit.targetDays.contains(weekday)
     }
 
-    // MARK: - Sport
     private func loadWorkout(for date: Date) {
         let descriptor = FetchDescriptor<WorkoutSession>()
         let sessions = (try? modelContext.fetch(descriptor)) ?? []
@@ -101,7 +96,6 @@ final class DashboardViewModel {
         }
     }
 
-    // MARK: - Sommeil
     private func loadSleep(for date: Date) {
         let descriptor = FetchDescriptor<SleepEntry>()
         let entries = (try? modelContext.fetch(descriptor)) ?? []
@@ -115,7 +109,6 @@ final class DashboardViewModel {
         }
     }
 
-    // MARK: - Énergie
     private func loadEnergy(for date: Date) {
         let descriptor = FetchDescriptor<EnergyEntry>()
         let entries = (try? modelContext.fetch(descriptor)) ?? []
@@ -128,7 +121,6 @@ final class DashboardViewModel {
         }
     }
 
-    // MARK: - Productivité
     private func loadTasks(for date: Date) {
         let descriptor = FetchDescriptor<TaskEntry>()
         let tasks = (try? modelContext.fetch(descriptor)) ?? []
@@ -145,18 +137,15 @@ final class DashboardViewModel {
             : Int(Double(tasksCompletedToday) / Double(tasksTotalToday) * 100)
     }
 
-    // MARK: - Score global
     private func computeScore() {
-        let habitsPart = Double(habitScore) * 0.30
-        let workoutPart = Double(workoutScore) * 0.25
-        let sleepPart = Double(sleepScore) * 0.20
-        let productivityPart = Double(productivityScore) * 0.15
-        let energyPart = Double(energyScore) * 0.10
-
-        let total = habitsPart + workoutPart + sleepPart + productivityPart + energyPart
-        globalScore = Int(total.rounded())
+        let habit      = Double(habitScore)        * 0.30
+        let workout    = Double(workoutScore)      * 0.25
+        let sleep      = Double(sleepScore)        * 0.20
+        let productive = Double(productivityScore) * 0.15
+        let energy     = Double(energyScore)       * 0.10
+        globalScore = Int(habit + workout + sleep + productive + energy)
     }
-    // MARK: - Scores de la semaine (7 derniers jours)
+
     private func loadWeeklyScores() {
         let calendar = Calendar.current
         let descriptor = FetchDescriptor<DailyScore>()
@@ -177,7 +166,6 @@ final class DashboardViewModel {
     }
 }
 
-// MARK: - Modèle pour Swift Charts
 struct DailyScorePoint: Identifiable {
     let id = UUID()
     let date: Date

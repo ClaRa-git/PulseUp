@@ -75,5 +75,13 @@ private struct EnergySliderPreviewWrapper: View {
 }
 
 #Preview {
-    EnergySliderPreviewWrapper()
+    PreviewWrapper()
+}
+
+private struct PreviewWrapper: View {
+    @State private var level = 7
+    var body: some View {
+        EnergySliderView(level: $level)
+            .padding()
+    }
 }
