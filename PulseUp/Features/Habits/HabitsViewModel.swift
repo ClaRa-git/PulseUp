@@ -18,7 +18,7 @@ final class HabitsViewModel {
         self.modelContext = modelContext
     }
 
-    // MARK: - Chargement
+
     func loadHabits() {
         isLoading = true
         defer { isLoading = false }
@@ -30,7 +30,7 @@ final class HabitsViewModel {
         habits = (try? modelContext.fetch(descriptor)) ?? []
     }
 
-    // MARK: - Habitudes actives aujourd'hui
+
     var habitsForToday: [Habit] {
         habits.filter { isActiveToday($0) }
     }
@@ -48,7 +48,7 @@ final class HabitsViewModel {
         return Double(completedToday.count) / Double(habitsForToday.count)
     }
 
-    // MARK: - Validation du jour (1 seul log par jour)
+
     func toggleCompletion(for habit: Habit) {
         if isCompletedToday(habit) {
             // Supprimer le log du jour
@@ -66,7 +66,6 @@ final class HabitsViewModel {
         try? modelContext.save()
     }
 
-    // MARK: - CRUD
     func addHabit(name: String, icon: String, colorHex: String,
                   frequency: String, targetDays: [Int], reminderTime: Date?) {
         let habit = Habit(name: name, icon: icon, colorHex: colorHex)
@@ -102,7 +101,7 @@ final class HabitsViewModel {
         loadHabits()
     }
 
-    // MARK: - Streak courant
+
     func currentStreak(for habit: Habit) -> Int {
         let calendar = Calendar.current
         var streak = 0
@@ -122,7 +121,7 @@ final class HabitsViewModel {
         return streak
     }
 
-    // MARK: - Helpers privés
+
     private func isActiveToday(_ habit: Habit) -> Bool {
         let weekday = Calendar.current.component(.weekday, from: today)
         return habit.targetDays.contains(weekday)
