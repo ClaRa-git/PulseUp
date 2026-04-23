@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7D1E10722F9A23130039DB6D /* PulseUpTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1E10712F9A23130039DB6D /* PulseUpTests.swift */; };
+		7D1E10782F9A23270039DB6D /* HabitServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1E105B2F9A1E380039DB6D /* HabitServiceTests.swift */; };
+		7D1E10792F9A23470039DB6D /* SleepServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1E105D2F9A1E4A0039DB6D /* SleepServiceTests.swift */; };
+		7D1E107A2F9A23480039DB6D /* ScoreServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1E10592F9A1E280039DB6D /* ScoreServiceTests.swift */; };
 		7D7B53CE2F99FF60002E3643 /* PulseUpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7B53CD2F99FF60002E3643 /* PulseUpApp.swift */; };
 		7D7B53D02F99FF60002E3643 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7B53CF2F99FF60002E3643 /* ContentView.swift */; };
 		7D7B53D22F99FF61002E3643 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7D7B53D12F99FF61002E3643 /* Assets.xcassets */; };
@@ -79,7 +83,22 @@
 		7DCC62782F9A15510086602C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DCC62772F9A15510086602C /* RootView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		7D1E10732F9A23130039DB6D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7D7B53C22F99FF60002E3643 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D7B53C92F99FF60002E3643;
+			remoteInfo = PulseUp;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		7D1E10592F9A1E280039DB6D /* ScoreServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreServiceTests.swift; sourceTree = "<group>"; };
+		7D1E105B2F9A1E380039DB6D /* HabitServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitServiceTests.swift; sourceTree = "<group>"; };
+		7D1E105D2F9A1E4A0039DB6D /* SleepServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepServiceTests.swift; sourceTree = "<group>"; };
+		7D1E106F2F9A23130039DB6D /* PulseUpTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PulseUpTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D1E10712F9A23130039DB6D /* PulseUpTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseUpTests.swift; sourceTree = "<group>"; };
 		7D7B53CA2F99FF60002E3643 /* PulseUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PulseUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7D7B53CD2F99FF60002E3643 /* PulseUpApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseUpApp.swift; sourceTree = "<group>"; };
 		7D7B53CF2F99FF60002E3643 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -155,6 +174,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		7D1E106C2F9A23130039DB6D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7D7B53C72F99FF60002E3643 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -165,10 +191,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		7D1E10702F9A23130039DB6D /* PulseUpTests */ = {
+			isa = PBXGroup;
+			children = (
+				7D1E10592F9A1E280039DB6D /* ScoreServiceTests.swift */,
+				7D1E105D2F9A1E4A0039DB6D /* SleepServiceTests.swift */,
+				7D1E105B2F9A1E380039DB6D /* HabitServiceTests.swift */,
+				7D1E10712F9A23130039DB6D /* PulseUpTests.swift */,
+			);
+			path = PulseUpTests;
+			sourceTree = "<group>";
+		};
 		7D7B53C12F99FF60002E3643 = {
 			isa = PBXGroup;
 			children = (
 				7D7B53CC2F99FF60002E3643 /* PulseUp */,
+				7D1E10702F9A23130039DB6D /* PulseUpTests */,
 				7D7B53CB2F99FF60002E3643 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -177,6 +215,7 @@
 			isa = PBXGroup;
 			children = (
 				7D7B53CA2F99FF60002E3643 /* PulseUp.app */,
+				7D1E106F2F9A23130039DB6D /* PulseUpTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -184,16 +223,16 @@
 		7D7B53CC2F99FF60002E3643 /* PulseUp */ = {
 			isa = PBXGroup;
 			children = (
+				7D7B53D32F99FF61002E3643 /* PulseUp.entitlements */,
+				7D7B53CF2F99FF60002E3643 /* ContentView.swift */,
+				7D7B53D12F99FF61002E3643 /* Assets.xcassets */,
 				7D7B541D2F9A0AD5002E3643 /* App */,
 				7D7B54432F9A0AD6002E3643 /* Core */,
 				7D7B541B2F9A0AD5002E3643 /* Features */,
+				7D7B53D42F99FF61002E3643 /* Preview Content */,
+				7D7B53E92F9A0952002E3643 /* Resources */,
 				7D7B53F92F9A0AD5002E3643 /* Services */,
 				7D7B54302F9A0AD6002E3643 /* UI */,
-				7D7B53E92F9A0952002E3643 /* Resources */,
-				7D7B53CF2F99FF60002E3643 /* ContentView.swift */,
-				7D7B53D12F99FF61002E3643 /* Assets.xcassets */,
-				7D7B53D32F99FF61002E3643 /* PulseUp.entitlements */,
-				7D7B53D42F99FF61002E3643 /* Preview Content */,
 			);
 			path = PulseUp;
 			sourceTree = "<group>";
@@ -430,6 +469,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		7D1E106E2F9A23130039DB6D /* PulseUpTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D1E10752F9A23130039DB6D /* Build configuration list for PBXNativeTarget "PulseUpTests" */;
+			buildPhases = (
+				7D1E106B2F9A23130039DB6D /* Sources */,
+				7D1E106C2F9A23130039DB6D /* Frameworks */,
+				7D1E106D2F9A23130039DB6D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D1E10742F9A23130039DB6D /* PBXTargetDependency */,
+			);
+			name = PulseUpTests;
+			productName = PulseUpTests;
+			productReference = 7D1E106F2F9A23130039DB6D /* PulseUpTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		7D7B53C92F99FF60002E3643 /* PulseUp */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7D7B53D92F99FF61002E3643 /* Build configuration list for PBXNativeTarget "PulseUp" */;
@@ -457,6 +514,10 @@
 				LastSwiftUpdateCheck = 1530;
 				LastUpgradeCheck = 1530;
 				TargetAttributes = {
+					7D1E106E2F9A23130039DB6D = {
+						CreatedOnToolsVersion = 15.3;
+						TestTargetID = 7D7B53C92F99FF60002E3643;
+					};
 					7D7B53C92F99FF60002E3643 = {
 						CreatedOnToolsVersion = 15.3;
 					};
@@ -476,11 +537,19 @@
 			projectRoot = "";
 			targets = (
 				7D7B53C92F99FF60002E3643 /* PulseUp */,
+				7D1E106E2F9A23130039DB6D /* PulseUpTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		7D1E106D2F9A23130039DB6D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7D7B53C82F99FF60002E3643 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -493,6 +562,17 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		7D1E106B2F9A23130039DB6D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D1E10792F9A23470039DB6D /* SleepServiceTests.swift in Sources */,
+				7D1E10782F9A23270039DB6D /* HabitServiceTests.swift in Sources */,
+				7D1E107A2F9A23480039DB6D /* ScoreServiceTests.swift in Sources */,
+				7D1E10722F9A23130039DB6D /* PulseUpTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7D7B53C62F99FF60002E3643 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -570,7 +650,54 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		7D1E10742F9A23130039DB6D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D7B53C92F99FF60002E3643 /* PulseUp */;
+			targetProxy = 7D1E10732F9A23130039DB6D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		7D1E10762F9A23130039DB6D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pulseUp.PulseUpTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PulseUp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PulseUp";
+			};
+			name = Debug;
+		};
+		7D1E10772F9A23130039DB6D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pulseUp.PulseUpTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PulseUp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PulseUp";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		7D7B53D72F99FF61002E3643 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -760,6 +887,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		7D1E10752F9A23130039DB6D /* Build configuration list for PBXNativeTarget "PulseUpTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D1E10762F9A23130039DB6D /* Debug */,
+				7D1E10772F9A23130039DB6D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		7D7B53C52F99FF60002E3643 /* Build configuration list for PBXProject "PulseUp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
