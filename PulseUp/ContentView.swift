@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
+    @Environment(\.modelContext) private var modelContext
     @Query private var profiles: [UserProfile]
 
     @State private var showSplash = true
@@ -16,7 +17,6 @@ struct ContentView: View {
         Group {
             if showSplash {
                 SplashView {
-                    // Après le splash : onboarding si pas de profil, sinon app
                     showOnboarding = profiles.isEmpty
                     showSplash = false
                 }
@@ -37,7 +37,11 @@ struct ContentView: View {
     }
 
     // MARK: - Tab principale
+    @ViewBuilder
     private var mainTabView: some View {
+        let workoutService = WorkoutService(context: modelContext)
+        let sleepService   = SleepService(context: modelContext)
+
         TabView(selection: $selectedTab) {
 
             DashboardView()
@@ -52,22 +56,23 @@ struct ContentView: View {
                 }
                 .tag(Tab.habits)
 
-            // Placeholder — Sprint 3
-            Text("Sport")
-                .tabItem {
-                    Label("Sport", systemImage: "figure.run")
-                }
-                .tag(Tab.workout)
+            WorkoutsView(
+                viewModel: WorkoutViewModel(workoutService: workoutService)
+            )
+            .tabItem {
+                Label("Sport", systemImage: "figure.run")
+            }
+            .tag(Tab.workout)
 
-            // Placeholder — Sprint 3
-            Text("Sommeil")
-                .tabItem {
-                    Label("Sommeil", systemImage: "moon.fill")
-                }
-                .tag(Tab.sleep)
+            SleepEnergyView(
+                viewModel: SleepEnergyViewModel(sleepService: sleepService)
+            )
+            .tabItem {
+                Label("Sommeil", systemImage: "moon.fill")
+            }
+            .tag(Tab.sleep)
 
-            // Placeholder — Sprint 7
-            Text("Réglages")
+            Text("Réglages — Sprint 7")
                 .tabItem {
                     Label("Réglages", systemImage: "gearshape.fill")
                 }

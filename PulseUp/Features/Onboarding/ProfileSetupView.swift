@@ -25,7 +25,7 @@ struct ProfileSetupView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Spacing.xl) {
+            VStack(spacing: Spacing.lg) {
 
                 // Header
                 header
@@ -46,6 +46,8 @@ struct ProfileSetupView: View {
                 ) {
                     saveProfile()
                 }
+                .scrollBounceBehavior(.always)
+                .background(Color.appBg)
                 .disabled(!isValid)
                 .opacity(isValid ? 1 : 0.5)
                 .animation(.easeInOut(duration: 0.2), value: isValid)
@@ -55,6 +57,7 @@ struct ProfileSetupView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, Spacing.xl)
+                    .padding(.bottom, Spacing.xxl)
             }
             .padding(.vertical, Spacing.lg)
         }
