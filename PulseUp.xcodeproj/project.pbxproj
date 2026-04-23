@@ -76,6 +76,7 @@
 		7D7B54822F9A0AD6002E3643 /* TaskEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7B543F2F9A0AD6002E3643 /* TaskEntry.swift */; };
 		7D7B54832F9A0AD6002E3643 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7B54402F9A0AD6002E3643 /* UserProfile.swift */; };
 		7D7B54842F9A0AD6002E3643 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7B54412F9A0AD6002E3643 /* WorkoutSession.swift */; };
+		7DCC62782F9A15510086602C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DCC62772F9A15510086602C /* RootView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -150,6 +151,7 @@
 		7D7B543F2F9A0AD6002E3643 /* TaskEntry.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TaskEntry.swift; sourceTree = "<group>"; };
 		7D7B54402F9A0AD6002E3643 /* UserProfile.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
 		7D7B54412F9A0AD6002E3643 /* WorkoutSession.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
+		7DCC62772F9A15510086602C /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -188,7 +190,6 @@
 				7D7B53F92F9A0AD5002E3643 /* Services */,
 				7D7B54302F9A0AD6002E3643 /* UI */,
 				7D7B53E92F9A0952002E3643 /* Resources */,
-				7D7B53CD2F99FF60002E3643 /* PulseUpApp.swift */,
 				7D7B53CF2F99FF60002E3643 /* ContentView.swift */,
 				7D7B53D12F99FF61002E3643 /* Assets.xcassets */,
 				7D7B53D32F99FF61002E3643 /* PulseUp.entitlements */,
@@ -327,7 +328,9 @@
 		7D7B541D2F9A0AD5002E3643 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				7D7B53CD2F99FF60002E3643 /* PulseUpApp.swift */,
 				7D7B541C2F9A0AD5002E3643 /* AppEnvironment.swift */,
+				7DCC62772F9A15510086602C /* RootView.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -514,6 +517,7 @@
 				7D7B54562F9A0AD6002E3643 /* OnboardingView.swift in Sources */,
 				7D7B54792F9A0AD6002E3643 /* ScoreCategory.swift in Sources */,
 				7D7B546A2F9A0AD6002E3643 /* ActivityTypePicker.swift in Sources */,
+				7DCC62782F9A15510086602C /* RootView.swift in Sources */,
 				7D7B54672F9A0AD6002E3643 /* HabitStreakChart.swift in Sources */,
 				7D7B544A2F9A0AD6002E3643 /* SleepService.swift in Sources */,
 				7D7B54462F9A0AD6002E3643 /* HabitService.swift in Sources */,

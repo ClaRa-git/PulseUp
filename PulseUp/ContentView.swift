@@ -1,24 +1,39 @@
-//
-//  ContentView.swift
-//  PulseUp
-//
-//  Created by Stagiaire on 23/04/2026.
-//
-
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
 
-#Preview {
-    ContentView()
+    var body: some View {
+        TabView {
+
+            // Dashboard (placeholder)
+            Text("Dashboard")
+                .tabItem {
+                    Label("Dashboard", systemImage: "chart.bar")
+                }
+
+            // Habits
+            Text("Habits")
+                .tabItem {
+                    Label("Habits", systemImage: "checkmark.circle")
+                }
+
+            // Workouts
+            Text("Workouts")
+                .tabItem {
+                    Label("Workouts", systemImage: "figure.run")
+                }
+
+            // Sleep
+            Text("Sleep")
+                .tabItem {
+                    Label("Sleep", systemImage: "bed.double")
+                }
+
+            // Settings
+            Text("Settings")
+                .tabItem {
+                    Label("Settings", systemImage: "gear")
+                }
+        }
+    }
 }
