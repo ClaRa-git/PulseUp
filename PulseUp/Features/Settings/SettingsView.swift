@@ -3,6 +3,7 @@ import SwiftUI
 import SwiftData
 
 struct SettingsView: View {
+    @State private var showEditProfile = false
     @Environment(AppEnvironment.self) private var appEnv
     @Query private var profiles: [UserProfile]
 
@@ -14,20 +15,33 @@ struct SettingsView: View {
 
                 // Profil
                 Section {
-                    HStack(spacing: Spacing.md) {
-                        Image(systemName: "person.circle.fill")
-                            .font(.system(size: 48))
-                            .foregroundStyle(Color.brand)
+                    Button {
+                        showEditProfile = true
+                    } label: {
+                        HStack(spacing: Spacing.md) {
+                            Image(systemName: "person.circle.fill")
+                                .font(.system(size: 48))
+                                .foregroundStyle(Color.brand)
 
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(profile?.pseudo ?? "Mon profil")
-                                .font(.titleMd)
-                            Text("Membre PulseUp")
-                                .font(.bodySm)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(profile?.pseudo ?? "Mon profil")
+                                    .font(.titleMd)
+                                    .foregroundStyle(.primary)
+                                Text("Modifier mon profil")
+                                    .font(.bodySm)
+                                    .foregroundStyle(Color.brand)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.labelMd)
                                 .foregroundStyle(.secondary)
                         }
+                        .padding(.vertical, Spacing.xs)
                     }
-                    .padding(.vertical, Spacing.xs)
+                    .buttonStyle(.plain)
+                }
+                .sheet(isPresented: $showEditProfile) {
+                    ProfileEditView()
                 }
 
                 // Suivi
