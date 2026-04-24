@@ -4,6 +4,7 @@ import SwiftData
 // MARK: - AppEnvironment
 /// Point central d'injection de tous les services.
 /// Passé via .environment() dans PulseUpApp — accessible partout via @Environment.
+@MainActor
 @Observable
 final class AppEnvironment {
 
@@ -15,6 +16,8 @@ final class AppEnvironment {
     let dashboardService:   DashboardService
     let healthKitService:   HealthKitService
     let notificationService: NotificationService
+    let badgeService: BadgeService
+    let exportService: ExportService
 
     init(modelContext: ModelContext) {
         // Services de base
@@ -42,6 +45,11 @@ final class AppEnvironment {
             sleepService:   sleepService,
             taskService:    taskService
         )
+        self.badgeService = BadgeService(
+            context: modelContext,
+            scoreService: scoreService
+        )
+        self.exportService = ExportService(context: modelContext)
     }
 
     // MARK: - Setup au lancement

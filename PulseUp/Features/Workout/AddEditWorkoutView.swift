@@ -10,7 +10,7 @@ struct AddEditWorkoutView: View {
     @State private var activityType: String = "running"
     @State private var durationHours: Int = 0
     @State private var durationMinutes: Int = 30
-    @State private var intensityLevel: Int = 3
+    @State private var selectedIntensity: Int = 3
     @State private var estimatedCalories: String = ""
     @State private var note: String = ""
     @State private var sessionDate: Date = Date()
@@ -67,9 +67,11 @@ struct AddEditWorkoutView: View {
                         color: .workoutColor
                     ) {
                         save()
+                        dismiss()
                     }
                     .disabled(!isValid)
                     .opacity(isValid ? 1 : 0.5)
+                    
                 }
                 .padding(.bottom, Spacing.xl)
             }
@@ -199,7 +201,7 @@ struct AddEditWorkoutView: View {
                 ForEach(intensities, id: \.value) { item in
                     Button {
                         withAnimation(.spring(duration: 0.2)) {
-                            intensityLevel = item.value
+                            selectedIntensity = item.value
                         }
                     } label: {
                         VStack(spacing: 4) {
@@ -208,7 +210,7 @@ struct AddEditWorkoutView: View {
                             Text(item.label)
                                 .font(.labelSm)
                                 .foregroundStyle(
-                                    intensityLevel == item.value
+                                    selectedIntensity == item.value
                                         ? .primary : .secondary
                                 )
                                 .lineLimit(1)
@@ -217,7 +219,7 @@ struct AddEditWorkoutView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, Spacing.sm)
                         .background(
-                            intensityLevel == item.value
+                            selectedIntensity == item.value
                                 ? Color.workoutColor.opacity(0.12)
                                 : Color.cardBg,
                             in: RoundedRectangle(cornerRadius: Radius.md)
@@ -225,7 +227,7 @@ struct AddEditWorkoutView: View {
                         .overlay(
                             RoundedRectangle(cornerRadius: Radius.md)
                                 .stroke(
-                                    intensityLevel == item.value
+                                    selectedIntensity == item.value
                                         ? Color.workoutColor
                                         : Color.clear,
                                     lineWidth: 1.5
@@ -303,31 +305,30 @@ struct AddEditWorkoutView: View {
                 session,
                 activityType: activityType,
                 durationMinutes: totalMinutes,
-                intensityLevel: intensityLevel,
+                intensityLevel: selectedIntensity,  // ← label corrigé
                 note: noteText.isEmpty ? nil : noteText
             )
         } else {
             viewModel.addSession(
                 activityType: activityType,
                 durationMinutes: totalMinutes,
-                intensityLevel: intensityLevel,
+                intensityLevel: selectedIntensity,  // ← label corrigé
                 startDate: sessionDate,
                 estimatedCalories: calories,
                 note: noteText.isEmpty ? nil : noteText
             )
         }
-        dismiss()
     }
 
     private func prefillIfEditing() {
         guard let s = sessionToEdit else { return }
-        activityType = s.activityType
-        durationHours = s.durationMinutes / 60
-        durationMinutes = s.durationMinutes % 60
-        intensityLevel = s.intensityLevel
+        activityType      = s.activityType
+        durationHours     = s.durationMinutes / 60
+        durationMinutes   = s.durationMinutes % 60
+        selectedIntensity = s.intensityLevel  // ← propriété du modèle
         estimatedCalories = s.estimatedCalories.map { "\($0)" } ?? ""
-        note = s.note ?? ""
-        sessionDate = s.startDate
+        note              = s.note ?? ""
+        sessionDate       = s.startDate
     }
 
     private func formatDuration(_ minutes: Int) -> String {

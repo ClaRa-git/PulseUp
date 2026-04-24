@@ -87,7 +87,7 @@ final class HabitService {
     func completeHabit(_ habit: Habit, on date: Date = .now, note: String? = nil) -> HabitLog? {
         guard !isCompleted(habit, on: date) else { return nil }
 
-        let log = HabitLog(date: date)
+        let log = HabitLog(habitId: habit.id, date: date)
         log.note = note
         habit.logs.append(log)
         context.insert(log)

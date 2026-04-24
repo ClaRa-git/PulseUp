@@ -1,54 +1,31 @@
-
 import SwiftUI
-import Charts
+import SwiftData
 
 struct HabitDetailView: View {
     let habit: Habit
     let viewModel: HabitsViewModel
 
     @State private var showEditSheet = false
+    @State private var streak: Int = 0
+    @State private var totalCompletions: Int = 0
+    @State private var completionRate30d: Double = 0
+    @State private var last30Days: [(date: Date, completed: Bool)] = []
+    @State private var recentLogs: [HabitLog] = []
 
-    // 30 derniers jours pour le graphique
-    private var last30Days: [(date: Date, completed: Bool)] {
-        let calendar = Calendar.current
-        return (0..<30).map { daysAgo in
-            let date = calendar.date(byAdding: .day, value: -daysAgo, to: Date()) ?? Date()
-            let dayStart = calendar.startOfDay(for: date)
-            let completed = habit.logs.contains {
-                calendar.isDate($0.date, inSameDayAs: dayStart)
-            }
-            return (date: dayStart, completed: completed)
-        }.reversed()
-    }
-
-    private var streak: Int { viewModel.currentStreak(for: habit) }
-    private var totalCompletions: Int { habit.logs.count }
-    private var completionRate30d: Double {
-        let completed = last30Days.filter { $0.completed }.count
-        return Double(completed) / 30.0
-    }
+    @Environment(\.modelContext) private var modelContext
 
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.lg) {
-
-                // Header
                 headerCard
-
-                // Stats rapides
                 statsRow
-
-                // Graphique 30 jours
                 calendarChart
-
-                // Historique récent
                 recentHistory
             }
             .padding(.bottom, Spacing.xl)
         }
         .background(Color.appBg)
         .navigationTitle(habit.name)
-        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -59,20 +36,45 @@ struct HabitDetailView: View {
                 }
             }
         }
-        #else
-        .toolbar {
-            ToolbarItem {
-                Button {
-                    showEditSheet = true
-                } label: {
-                    Image(systemName: "pencil")
-                }
-            }
-        }
-        #endif
         .sheet(isPresented: $showEditSheet) {
             AddEditHabitView(viewModel: viewModel, habitToEdit: habit)
         }
+        .onAppear {
+            Task { @MainActor in
+                loadData()
+            }
+        }
+    }
+
+    // MARK: - Chargement sans relations
+    private func loadData() {
+        let descriptor = FetchDescriptor<HabitLog>(
+            sortBy: [SortDescriptor(\.completedAt, order: .reverse)]
+        )
+        let allLogs = (try? modelContext.fetch(descriptor)) ?? []
+
+        let calendar = Calendar.current
+        totalCompletions = allLogs.count
+
+        // Streak
+        streak = viewModel.currentStreak(for: habit)
+
+        // 30 derniers jours
+        last30Days = (0..<30).map { daysAgo in
+            let date = calendar.date(byAdding: .day, value: -daysAgo, to: Date()) ?? Date()
+            let dayStart = calendar.startOfDay(for: date)
+            let completed = allLogs.contains {
+                calendar.isDate($0.date, inSameDayAs: dayStart)
+            }
+            return (date: dayStart, completed: completed)
+        }.reversed()
+
+        // Taux 30j
+        let completed30 = last30Days.filter { $0.completed }.count
+        completionRate30d = Double(completed30) / 30.0
+
+        // Logs récents
+        recentLogs = Array(allLogs.prefix(10))
     }
 
     // MARK: - Header
@@ -102,14 +104,24 @@ struct HabitDetailView: View {
     // MARK: - Stats
     private var statsRow: some View {
         HStack(spacing: Spacing.sm) {
-            statCard(value: "\(streak)", label: "Série actuelle", icon: "flame.fill", color: .orange)
-            statCard(value: "\(totalCompletions)", label: "Total", icon: "checkmark.circle.fill", color: Color(hex: habit.colorHex))
-            statCard(value: "\(Int(completionRate30d * 100))%", label: "30 jours", icon: "calendar", color: .brand)
+            statCard(value: "\(streak)",
+                     label: "Série actuelle",
+                     icon: "flame.fill",
+                     color: .orange)
+            statCard(value: "\(totalCompletions)",
+                     label: "Total",
+                     icon: "checkmark.circle.fill",
+                     color: Color(hex: habit.colorHex))
+            statCard(value: "\(Int(completionRate30d * 100))%",
+                     label: "30 jours",
+                     icon: "calendar",
+                     color: .brand)
         }
         .padding(.horizontal, Spacing.md)
     }
 
-    private func statCard(value: String, label: String, icon: String, color: Color) -> some View {
+    private func statCard(value: String, label: String,
+                          icon: String, color: Color) -> some View {
         VStack(spacing: Spacing.xs) {
             Image(systemName: icon)
                 .foregroundStyle(color)
@@ -126,12 +138,15 @@ struct HabitDetailView: View {
         .background(Color.cardBg, in: RoundedRectangle(cornerRadius: Radius.lg))
     }
 
-    // MARK: - Graphique calendrier 30j
+    // MARK: - Graphique 30j
     private var calendarChart: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             SectionHeader(title: "30 derniers jours")
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 10), spacing: 4) {
+            LazyVGrid(
+                columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 10),
+                spacing: 4
+            ) {
                 ForEach(last30Days, id: \.date) { day in
                     RoundedRectangle(cornerRadius: 4)
                         .fill(day.completed
@@ -152,11 +167,12 @@ struct HabitDetailView: View {
             SectionHeader(title: "Historique récent")
 
             VStack(spacing: 0) {
-                ForEach(habit.logs.sorted { $0.completedAt > $1.completedAt }.prefix(10), id: \.id) { log in
+                ForEach(recentLogs, id: \.id) { log in
                     HStack {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundStyle(Color(hex: habit.colorHex))
-                        Text(log.completedAt.formatted(date: .abbreviated, time: .shortened))
+                        Text(log.completedAt.formatted(
+                            date: .abbreviated, time: .shortened))
                             .font(.bodySm)
                             .foregroundStyle(.secondary)
                         Spacer()

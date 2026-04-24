@@ -1,4 +1,3 @@
-
 import SwiftUI
 import SwiftData
 
@@ -23,11 +22,8 @@ struct HabitsView: View {
                 }
             }
             .navigationTitle("Habitudes")
-            #if os(iOS)
             .navigationBarTitleDisplayMode(.large)
-            #endif
             .toolbar {
-                #if os(iOS)
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         vm.showAddHabit = true
@@ -37,17 +33,6 @@ struct HabitsView: View {
                             .foregroundStyle(Color.brand)
                     }
                 }
-                #else
-                ToolbarItem {
-                    Button {
-                        vm.showAddHabit = true
-                    } label: {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.titleMd)
-                            .foregroundStyle(Color.brand)
-                    }
-                }
-                #endif
             }
             .sheet(isPresented: Binding(
                 get: { vm.showAddHabit },
@@ -71,20 +56,14 @@ struct HabitsView: View {
         }
     }
 
-    // MARK: - Liste des habitudes
+    // MARK: - Liste
     private var habitListView: some View {
         ScrollView {
             VStack(spacing: Spacing.lg) {
-
-                // Progression du jour
                 progressHeader
-
-                // En attente
                 if !vm.pendingToday.isEmpty {
                     habitSection(title: "À faire", habits: vm.pendingToday)
                 }
-
-                // Complétées
                 if !vm.completedToday.isEmpty {
                     habitSection(title: "Complétées ✓", habits: vm.completedToday, isCompleted: true)
                 }
@@ -94,7 +73,7 @@ struct HabitsView: View {
         .background(Color.appBg)
     }
 
-    // MARK: - En-tête progression
+    // MARK: - Progression
     private var progressHeader: some View {
         VStack(spacing: Spacing.sm) {
             HStack {
@@ -131,11 +110,11 @@ struct HabitsView: View {
         .padding(.top, Spacing.sm)
     }
 
-    // MARK: - Section de liste
-    private func habitSection(title: String, habits: [Habit], isCompleted: Bool = false) -> some View {
+    // MARK: - Section
+    private func habitSection(title: String, habits: [Habit],
+                              isCompleted: Bool = false) -> some View {
         VStack(spacing: Spacing.sm) {
             SectionHeader(title: title)
-
             VStack(spacing: 0) {
                 ForEach(habits) { habit in
                     HabitRow(habit: habit, isCompleted: isCompleted, viewModel: vm)
@@ -155,16 +134,13 @@ struct HabitsView: View {
             Image(systemName: "checkmark.circle.dashed")
                 .font(.system(size: 64))
                 .foregroundStyle(Color.habitColor.opacity(0.5))
-
             Text("Aucune habitude")
                 .font(.titleLg)
                 .foregroundStyle(.primary)
-
             Text("Crée ta première habitude\npour commencer à progresser.")
                 .font(.bodySm)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
-
             PrimaryButton(label: "Créer une habitude", icon: "plus") {
                 vm.showAddHabit = true
             }
@@ -174,18 +150,18 @@ struct HabitsView: View {
     }
 }
 
-// MARK: - Ligne d'habitude
+// MARK: - HabitRow
 struct HabitRow: View {
     let habit: Habit
     let isCompleted: Bool
     let viewModel: HabitsViewModel
 
     @State private var isAnimating = false
+    @State private var streak: Int = 0
 
     var body: some View {
         HStack(spacing: Spacing.md) {
 
-            // Icône habitude
             Image(systemName: habit.icon)
                 .font(.system(size: 18, weight: .semibold))
                 .foregroundStyle(Color(hex: habit.colorHex))
@@ -193,16 +169,15 @@ struct HabitRow: View {
                 .background(Color(hex: habit.colorHex).opacity(0.12),
                             in: RoundedRectangle(cornerRadius: Radius.sm))
 
-            // Nom + streak
             VStack(alignment: .leading, spacing: 2) {
                 Text(habit.name)
                     .font(.bodyMd)
                     .foregroundStyle(isCompleted ? .secondary : .primary)
                     .strikethrough(isCompleted, color: .secondary)
 
-                let streak = viewModel.currentStreak(for: habit)
                 if streak > 0 {
-                    Label("\(streak) jour\(streak > 1 ? "s" : "")", systemImage: "flame.fill")
+                    Label("\(streak) jour\(streak > 1 ? "s" : "")",
+                          systemImage: "flame.fill")
                         .font(.labelSm)
                         .foregroundStyle(.orange)
                 }
@@ -210,7 +185,6 @@ struct HabitRow: View {
 
             Spacer()
 
-            // Bouton de complétion
             Button {
                 withAnimation(.spring(duration: 0.3, bounce: 0.4)) {
                     isAnimating = true
@@ -222,19 +196,27 @@ struct HabitRow: View {
             } label: {
                 Image(systemName: isCompleted ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 26))
-                    .foregroundStyle(isCompleted ? Color(hex: habit.colorHex) : Color.secondary.opacity(0.4))
+                    .foregroundStyle(
+                        isCompleted
+                            ? Color(hex: habit.colorHex)
+                            : Color.secondary.opacity(0.4)
+                    )
                     .scaleEffect(isAnimating ? 1.3 : 1.0)
             }
         }
         .padding(Spacing.md)
         .contentShape(Rectangle())
+        .onAppear {
+            Task { @MainActor in
+                streak = viewModel.currentStreak(for: habit)
+            }
+        }
         .contextMenu {
             Button {
                 viewModel.habitToEdit = habit
             } label: {
                 Label("Modifier", systemImage: "pencil")
             }
-
             Button(role: .destructive) {
                 viewModel.archiveHabit(habit)
             } label: {
