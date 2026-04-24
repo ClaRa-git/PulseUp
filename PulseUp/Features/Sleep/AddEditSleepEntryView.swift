@@ -189,6 +189,99 @@ struct AddEditSleepEntryView: View {
         }
     }
 }
+// MARK: - AddEditEnergyView
+struct AddEditEnergyView: View {
+    @Environment(\.dismiss) private var dismiss
+    var viewModel: SleepEnergyViewModel
+
+    @State private var level: Int = 5
+    @State private var note: String = ""
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: Spacing.lg) {
+
+                    // Preview
+                    HStack {
+                        Text(energyEmoji(level))
+                            .font(.system(size: 52))
+                        VStack(alignment: .leading) {
+                            Text("\(level) / 10")
+                                .font(.displayMedium)
+                                .foregroundStyle(Color.energyColor)
+                        }
+                        Spacer()
+                    }
+                    .padding(Spacing.md)
+                    .background(Color.cardBg, in: RoundedRectangle(cornerRadius: Radius.lg))
+                    .padding(.horizontal, Spacing.md)
+
+                    // Slider
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
+                        SectionHeader(title: "Niveau d'énergie")
+                        EnergySliderView(level: $level)
+                            .padding(Spacing.md)
+                            .background(Color.cardBg,
+                                        in: RoundedRectangle(cornerRadius: Radius.lg))
+                            .padding(.horizontal, Spacing.md)
+                    }
+
+                    // Note
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
+                        SectionHeader(title: "Note (optionnel)")
+                        TextField("Comment tu te sens ?", text: $note, axis: .vertical)
+                            .font(.bodyMd)
+                            .lineLimit(3, reservesSpace: true)
+                            .padding(Spacing.md)
+                            .background(Color.cardBg,
+                                        in: RoundedRectangle(cornerRadius: Radius.lg))
+                            .padding(.horizontal, Spacing.md)
+                    }
+
+                    PrimaryButton(
+                        label: "Enregistrer",
+                        icon: "checkmark",
+                        color: .energyColor
+                    ) {
+                        viewModel.saveEnergyEntry(
+                            level: level,
+                            note: note.trimmingCharacters(in: .whitespaces).isEmpty
+                                  ? nil : note
+                        )
+                        dismiss()
+                    }
+                }
+                .padding(.bottom, Spacing.xl)
+            }
+            .background(Color.appBg)
+            .navigationTitle("Énergie du jour")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Annuler") { dismiss() }
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .onAppear {
+                if let existing = viewModel.energyEntry {
+                    level = existing.level
+                    note  = existing.note ?? ""
+                }
+            }
+        }
+    }
+
+    private func energyEmoji(_ level: Int) -> String {
+        switch level {
+        case 1...2: return "😴"
+        case 3...4: return "😪"
+        case 5...6: return "🙂"
+        case 7...8: return "😄"
+        default:    return "🚀"
+        }
+    }
+}
 
 #Preview {
     AddEditSleepEntryView(
