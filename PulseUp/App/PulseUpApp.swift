@@ -40,6 +40,12 @@ struct PulseUpApp: App {
         WindowGroup {
             ContentView()
                 .environment(appEnvironment)
+                .task {
+                    // Fetch du profil utilisateur puis setup notifications
+                    let descriptor = FetchDescriptor<UserProfile>()
+                    let profile = try? container.mainContext.fetch(descriptor).first
+                    appEnvironment.setupOnLaunch(profile: profile)
+                }
         }
         .modelContainer(container)
     }
