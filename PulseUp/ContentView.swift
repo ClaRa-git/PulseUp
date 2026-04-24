@@ -3,6 +3,7 @@ import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(AppEnvironment.self) private var appEnv
     @Query private var profiles: [UserProfile]
 
     @State private var showSplash = true
@@ -10,7 +11,7 @@ struct ContentView: View {
     @State private var selectedTab: Tab = .dashboard
 
     enum Tab {
-        case dashboard, habits, workout, sleep, settings
+        case dashboard, habits, workout, sleep, tasks, history, settings
     }
 
     var body: some View {
@@ -19,6 +20,7 @@ struct ContentView: View {
                 SplashView {
                     showOnboarding = profiles.isEmpty
                     showSplash = false
+                    appEnv.setupOnLaunch(profile: profiles.first)
                 }
             } else if showOnboarding {
                 OnboardingView {
@@ -72,7 +74,19 @@ struct ContentView: View {
             }
             .tag(Tab.sleep)
 
-            Text("Réglages — Sprint 7")
+            TasksView()
+                .tabItem {
+                    Label("Tâches", systemImage: "checklist")
+                }
+                .tag(Tab.tasks)
+
+            HistoryView()
+                .tabItem {
+                    Label("Historique", systemImage: "chart.line.uptrend.xyaxis")
+                }
+                .tag(Tab.history)
+
+            SettingsView()
                 .tabItem {
                     Label("Réglages", systemImage: "gearshape.fill")
                 }
