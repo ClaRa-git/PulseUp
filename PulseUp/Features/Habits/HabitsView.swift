@@ -115,19 +115,44 @@ struct HabitsView: View {
                               isCompleted: Bool = false) -> some View {
         VStack(spacing: Spacing.sm) {
             SectionHeader(title: title)
-            VStack(spacing: 0) {
+
+            List {
                 ForEach(habits) { habit in
                     HabitRow(habit: habit, isCompleted: isCompleted, viewModel: vm)
-                    if habit.id != habits.last?.id {
-                        Divider().padding(.leading, 60)
-                    }
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.cardBg)
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                            Button(role: .destructive) {
+                                vm.deleteHabit(habit)
+                            } label: {
+                                Label("Supprimer", systemImage: "trash")
+                            }
+
+                            Button {
+                                vm.archiveHabit(habit)
+                            } label: {
+                                Label("Archiver", systemImage: "archivebox")
+                            }
+                            .tint(.orange)
+                        }
+                        .swipeActions(edge: .leading) {
+                            Button {
+                                vm.habitToEdit = habit
+                            } label: {
+                                Label("Modifier", systemImage: "pencil")
+                            }
+                            .tint(Color.brand)
+                        }
                 }
             }
+            .listStyle(.plain)
+            .scrollDisabled(true)
+            .frame(height: CGFloat(habits.count) * 74)
             .background(Color.cardBg, in: RoundedRectangle(cornerRadius: Radius.lg))
+            .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
             .padding(.horizontal, Spacing.md)
         }
     }
-
     // MARK: - Empty state
     private var emptyStateView: some View {
         VStack(spacing: Spacing.lg) {
@@ -217,10 +242,18 @@ struct HabitRow: View {
             } label: {
                 Label("Modifier", systemImage: "pencil")
             }
+
             Button(role: .destructive) {
                 viewModel.archiveHabit(habit)
             } label: {
                 Label("Archiver", systemImage: "archivebox")
+            }
+
+            // ← AJOUTE CE BOUTON
+            Button(role: .destructive) {
+                viewModel.deleteHabit(habit)
+            } label: {
+                Label("Supprimer", systemImage: "trash")
             }
         }
     }

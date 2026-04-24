@@ -60,7 +60,12 @@ struct DashboardView: View {
                 if viewModel == nil {
                     let newVM = DashboardViewModel(modelContext: modelContext)
                     viewModel = newVM
-                    await newVM.loadDashboard()
+                }
+                await vm.loadDashboard()
+            }
+            .onAppear {
+                Task {
+                    await vm.loadDashboard()
                 }
             }
             .refreshable {
