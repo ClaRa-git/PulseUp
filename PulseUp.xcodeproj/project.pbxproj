@@ -83,6 +83,12 @@
 		7DB9E8D22F9B572A00626D48 /* WorkoutServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DB9E8D12F9B572A00626D48 /* WorkoutServiceTests.swift */; };
 		7DCC62782F9A15510086602C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DCC62772F9A15510086602C /* RootView.swift */; };
 		7DD1CA8C2F9A21A100DCAE0E /* cahier_des_charges.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 7DD1CA8A2F9A21A100DCAE0E /* cahier_des_charges.pdf */; };
+		7DF8AAB82F9B6ABA0025D6BF /* Badge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF8AAB72F9B6ABA0025D6BF /* Badge.swift */; };
+		7DF8AABA2F9B6AD20025D6BF /* BadgeDefinition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF8AAB92F9B6AD20025D6BF /* BadgeDefinition.swift */; };
+		7DF8AABC2F9B6AF40025D6BF /* BadgeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF8AABB2F9B6AF40025D6BF /* BadgeService.swift */; };
+		7DF8AABF2F9B6B310025D6BF /* BadgesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF8AABE2F9B6B310025D6BF /* BadgesView.swift */; };
+		7DF8AAC22F9B6B8A0025D6BF /* ExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF8AAC12F9B6B8A0025D6BF /* ExportView.swift */; };
+		7DF8AAC42F9B73A70025D6BF /* Notification+PulseUp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF8AAC32F9B73A70025D6BF /* Notification+PulseUp.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -175,6 +181,13 @@
 		7DB9E8D12F9B572A00626D48 /* WorkoutServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutServiceTests.swift; sourceTree = "<group>"; };
 		7DCC62772F9A15510086602C /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		7DD1CA8A2F9A21A100DCAE0E /* cahier_des_charges.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = cahier_des_charges.pdf; sourceTree = "<group>"; };
+		7DF8AAB42F9B668A0025D6BF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7DF8AAB72F9B6ABA0025D6BF /* Badge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Badge.swift; sourceTree = "<group>"; };
+		7DF8AAB92F9B6AD20025D6BF /* BadgeDefinition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeDefinition.swift; sourceTree = "<group>"; };
+		7DF8AABB2F9B6AF40025D6BF /* BadgeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeService.swift; sourceTree = "<group>"; };
+		7DF8AABE2F9B6B310025D6BF /* BadgesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgesView.swift; sourceTree = "<group>"; };
+		7DF8AAC12F9B6B8A0025D6BF /* ExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportView.swift; sourceTree = "<group>"; };
+		7DF8AAC32F9B73A70025D6BF /* Notification+PulseUp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Notification+PulseUp.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -230,6 +243,7 @@
 		7D7B53CC2F99FF60002E3643 /* PulseUp */ = {
 			isa = PBXGroup;
 			children = (
+				7DF8AAB42F9B668A0025D6BF /* Info.plist */,
 				7D7B53D32F99FF61002E3643 /* PulseUp.entitlements */,
 				7D7B53CF2F99FF60002E3643 /* ContentView.swift */,
 				7D7B53D12F99FF61002E3643 /* Assets.xcassets */,
@@ -271,6 +285,7 @@
 				7D7B53F62F9A0AD5002E3643 /* SleepService.swift */,
 				7D7B53F72F9A0AD5002E3643 /* TaskService.swift */,
 				7D7B53F82F9A0AD5002E3643 /* WorkoutService.swift */,
+				7DF8AABB2F9B6AF40025D6BF /* BadgeService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -359,6 +374,8 @@
 		7D7B541B2F9A0AD5002E3643 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				7DF8AAC02F9B6B760025D6BF /* Export */,
+				7DF8AABD2F9B6B150025D6BF /* Badges */,
 				7D7B53FD2F9A0AD5002E3643 /* Dashboard */,
 				7D7B54022F9A0AD5002E3643 /* Habits */,
 				7D7B54052F9A0AD5002E3643 /* History */,
@@ -444,6 +461,7 @@
 				7D7B54362F9A0AD6002E3643 /* Color+Hex.swift */,
 				7D7B54372F9A0AD6002E3643 /* Date+Helpers.swift */,
 				7D7B54382F9A0AD6002E3643 /* Double+Rounded.swift */,
+				7DF8AAC32F9B73A70025D6BF /* Notification+PulseUp.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -459,6 +477,8 @@
 				7D7B543F2F9A0AD6002E3643 /* TaskEntry.swift */,
 				7D7B54402F9A0AD6002E3643 /* UserProfile.swift */,
 				7D7B54412F9A0AD6002E3643 /* WorkoutSession.swift */,
+				7DF8AAB72F9B6ABA0025D6BF /* Badge.swift */,
+				7DF8AAB92F9B6AD20025D6BF /* BadgeDefinition.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -486,6 +506,22 @@
 				7DD1CA8A2F9A21A100DCAE0E /* cahier_des_charges.pdf */,
 			);
 			path = Documentation;
+			sourceTree = "<group>";
+		};
+		7DF8AABD2F9B6B150025D6BF /* Badges */ = {
+			isa = PBXGroup;
+			children = (
+				7DF8AABE2F9B6B310025D6BF /* BadgesView.swift */,
+			);
+			path = Badges;
+			sourceTree = "<group>";
+		};
+		7DF8AAC02F9B6B760025D6BF /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				7DF8AAC12F9B6B8A0025D6BF /* ExportView.swift */,
+			);
+			path = Export;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -602,13 +638,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				7D7B544C2F9A0AD6002E3643 /* WorkoutService.swift in Sources */,
+				7DF8AAC42F9B73A70025D6BF /* Notification+PulseUp.swift in Sources */,
 				7D7B54502F9A0AD6002E3643 /* AddEditHabitView.swift in Sources */,
 				7D7B54622F9A0AD6002E3643 /* SleepEnergyViewModel.swift in Sources */,
 				7D7B54522F9A0AD6002E3643 /* HabitsView.swift in Sources */,
+				7DF8AABF2F9B6B310025D6BF /* BadgesView.swift in Sources */,
 				7D7B54592F9A0AD6002E3643 /* AddTaskView.swift in Sources */,
 				7D7B545C2F9A0AD6002E3643 /* HealthKitSettingsView.swift in Sources */,
 				7D7B54532F9A0AD6002E3643 /* HabitsViewModel.swift in Sources */,
 				7D7B546C2F9A0AD6002E3643 /* IconColorPicker.swift in Sources */,
+				7DF8AABA2F9B6AD20025D6BF /* BadgeDefinition.swift in Sources */,
 				7D7B54692F9A0AD6002E3643 /* WeeklyBarChart.swift in Sources */,
 				7D7B547C2F9A0AD6002E3643 /* Double+Rounded.swift in Sources */,
 				7D7B547F2F9A0AD6002E3643 /* Habit.swift in Sources */,
@@ -617,11 +656,13 @@
 				7D7B546B2F9A0AD6002E3643 /* EnergySliderView.swift in Sources */,
 				7D7B53D02F99FF60002E3643 /* ContentView.swift in Sources */,
 				7D7B54762F9A0AD6002E3643 /* ActivityType.swift in Sources */,
+				7DF8AAC22F9B6B8A0025D6BF /* ExportView.swift in Sources */,
 				7D7B545B2F9A0AD6002E3643 /* TasksViewModel.swift in Sources */,
 				7D7B54562F9A0AD6002E3643 /* OnboardingView.swift in Sources */,
 				7D7B54792F9A0AD6002E3643 /* ScoreCategory.swift in Sources */,
 				7D7B546A2F9A0AD6002E3643 /* ActivityTypePicker.swift in Sources */,
 				7DCC62782F9A15510086602C /* RootView.swift in Sources */,
+				7DF8AABC2F9B6AF40025D6BF /* BadgeService.swift in Sources */,
 				7D7B54672F9A0AD6002E3643 /* HabitStreakChart.swift in Sources */,
 				7D7B544A2F9A0AD6002E3643 /* SleepService.swift in Sources */,
 				7D7B54462F9A0AD6002E3643 /* HabitService.swift in Sources */,
@@ -650,6 +691,7 @@
 				7D7B54552F9A0AD6002E3643 /* HistoryViewModel.swift in Sources */,
 				7D7B544D2F9A0AD6002E3643 /* DailyScoreDetailView.swift in Sources */,
 				7D7B54732F9A0AD6002E3643 /* ColorPalette.swift in Sources */,
+				7DF8AAB82F9B6ABA0025D6BF /* Badge.swift in Sources */,
 				7D7B547E2F9A0AD6002E3643 /* EnergyEntry.swift in Sources */,
 				7D7B54722F9A0AD6002E3643 /* StarRatingView.swift in Sources */,
 				7D7B54642F9A0AD6002E3643 /* WorkoutsView.swift in Sources */,
@@ -847,6 +889,8 @@
 				DEVELOPMENT_ASSET_PATHS = "\"PulseUp/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PulseUp/Info.plist;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "PulseUp lit tes données de sommeil et d'activité pour améliorer ton score quotidien.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -855,8 +899,8 @@
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
@@ -866,6 +910,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -883,6 +928,8 @@
 				DEVELOPMENT_ASSET_PATHS = "\"PulseUp/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PulseUp/Info.plist;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "PulseUp lit tes données de sommeil et d'activité pour améliorer ton score quotidien.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -891,8 +938,8 @@
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
@@ -902,6 +949,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

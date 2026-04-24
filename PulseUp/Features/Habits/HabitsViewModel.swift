@@ -1,4 +1,3 @@
-
 import SwiftUI
 import SwiftData
 
@@ -18,11 +17,10 @@ final class HabitsViewModel {
         self.modelContext = modelContext
     }
 
-
+    // MARK: - Chargement
     func loadHabits() {
         isLoading = true
         defer { isLoading = false }
-
         let descriptor = FetchDescriptor<Habit>(
             predicate: #Predicate { !$0.isArchived },
             sortBy: [SortDescriptor(\.createdAt)]
@@ -30,7 +28,7 @@ final class HabitsViewModel {
         habits = (try? modelContext.fetch(descriptor)) ?? []
     }
 
-
+    // MARK: - Computed
     var habitsForToday: [Habit] {
         habits.filter { isActiveToday($0) }
     }
@@ -48,29 +46,33 @@ final class HabitsViewModel {
         return Double(completedToday.count) / Double(habitsForToday.count)
     }
 
-
+    // MARK: - Complétion — filtré par habitId
     func toggleCompletion(for habit: Habit) {
-        if isCompletedToday(habit) {
-            // Supprimer le log du jour
-            if let log = habit.logs.first(where: {
-                Calendar.current.isDate($0.date, inSameDayAs: today)
-            }) {
-                modelContext.delete(log)
-            }
+        let descriptor = FetchDescriptor<HabitLog>()
+        let allLogs = (try? modelContext.fetch(descriptor)) ?? []
+
+        let todayLog = allLogs.first {
+            $0.habitId == habit.id &&
+            Calendar.current.isDate($0.date, inSameDayAs: today)
+        }
+
+        if let log = todayLog {
+            modelContext.delete(log)
         } else {
-            // Créer un nouveau log
-            let log = HabitLog(date: today)
-            habit.logs.append(log)
+            let log = HabitLog(habitId: habit.id, date: today)
+            modelContext.insert(log)
         }
 
         try? modelContext.save()
+        loadHabits()
     }
 
+    // MARK: - CRUD
     func addHabit(name: String, icon: String, colorHex: String,
                   frequency: String, targetDays: [Int], reminderTime: Date?) {
         let habit = Habit(name: name, icon: icon, colorHex: colorHex)
-        habit.frequency = frequency
-        habit.targetDays = targetDays
+        habit.frequency    = frequency
+        habit.targetDays   = targetDays
         habit.reminderTime = reminderTime
         modelContext.insert(habit)
         try? modelContext.save()
@@ -79,11 +81,11 @@ final class HabitsViewModel {
 
     func updateHabit(_ habit: Habit, name: String, icon: String, colorHex: String,
                      frequency: String, targetDays: [Int], reminderTime: Date?) {
-        habit.name = name
-        habit.icon = icon
-        habit.colorHex = colorHex
-        habit.frequency = frequency
-        habit.targetDays = targetDays
+        habit.name         = name
+        habit.icon         = icon
+        habit.colorHex     = colorHex
+        habit.frequency    = frequency
+        habit.targetDays   = targetDays
         habit.reminderTime = reminderTime
         try? modelContext.save()
         loadHabits()
@@ -91,44 +93,63 @@ final class HabitsViewModel {
 
     func archiveHabit(_ habit: Habit) {
         habit.isArchived = true
+        // Supprimer les logs liés
+        let descriptor = FetchDescriptor<HabitLog>()
+        let logs = (try? modelContext.fetch(descriptor)) ?? []
+        logs.filter { $0.habitId == habit.id }
+            .forEach { modelContext.delete($0) }
         try? modelContext.save()
         loadHabits()
     }
 
     func deleteHabit(_ habit: Habit) {
+        // Supprimer les logs liés
+        let descriptor = FetchDescriptor<HabitLog>()
+        let logs = (try? modelContext.fetch(descriptor)) ?? []
+        logs.filter { $0.habitId == habit.id }
+            .forEach { modelContext.delete($0) }
         modelContext.delete(habit)
         try? modelContext.save()
         loadHabits()
     }
 
-
+    // MARK: - Streak — filtré par habitId
     func currentStreak(for habit: Habit) -> Int {
+        let descriptor = FetchDescriptor<HabitLog>()
+        let allLogs = (try? modelContext.fetch(descriptor)) ?? []
+        let habitLogs = allLogs.filter { $0.habitId == habit.id }
+
         let calendar = Calendar.current
         var streak = 0
         var checkDate = today
 
-        while true {
-            let hasLog = habit.logs.contains {
+        for _ in 0..<365 {
+            let hasLog = habitLogs.contains {
                 calendar.isDate($0.date, inSameDayAs: checkDate)
             }
             if hasLog {
                 streak += 1
-                checkDate = calendar.date(byAdding: .day, value: -1, to: checkDate) ?? checkDate
-            } else {
-                break
-            }
+                checkDate = calendar.date(
+                    byAdding: .day, value: -1, to: checkDate
+                ) ?? checkDate
+            } else { break }
         }
         return streak
     }
 
-
+    // MARK: - Helpers
     private func isActiveToday(_ habit: Habit) -> Bool {
         let weekday = Calendar.current.component(.weekday, from: today)
+        // weekday iOS aujourd'hui = ?
+        print("Weekday iOS aujourd'hui: \(weekday)")
         return habit.targetDays.contains(weekday)
     }
 
     func isCompletedToday(_ habit: Habit) -> Bool {
-        habit.logs.contains {
+        let descriptor = FetchDescriptor<HabitLog>()
+        let allLogs = (try? modelContext.fetch(descriptor)) ?? []
+        return allLogs.contains {
+            $0.habitId == habit.id &&
             Calendar.current.isDate($0.date, inSameDayAs: today)
         }
     }

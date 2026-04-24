@@ -6,7 +6,7 @@ struct AddEditHabitView: View {
     @Environment(\.dismiss) private var dismiss
     let viewModel: HabitsViewModel
     var habitToEdit: Habit? = nil
-
+    
     // Champs du formulaire
     @State private var name: String = ""
     @State private var selectedIcon: String = "checkmark.circle"
@@ -16,10 +16,10 @@ struct AddEditHabitView: View {
     @State private var hasReminder: Bool = false
     @State private var reminderTime: Date = Calendar.current.date(
         bySettingHour: 8, minute: 0, second: 0, of: Date()) ?? Date()
-
+    
     private var isEditing: Bool { habitToEdit != nil }
     private var isFormValid: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty }
-
+    
     // MARK: - Icônes disponibles
     private let availableIcons = [
         "checkmark.circle", "drop.fill", "book.fill", "brain.head.profile",
@@ -27,39 +27,39 @@ struct AddEditHabitView: View {
         "fork.knife", "dumbbell.fill", "bicycle", "leaf.fill",
         "music.note", "pencil", "cup.and.saucer.fill", "pills.fill"
     ]
-
+    
     // MARK: - Couleurs disponibles
     private let availableColors = [
         "#4F8EF7", "#FF6B6B", "#4ECDC4", "#A78BFA",
         "#F59E0B", "#34D399", "#F97316", "#EC4899",
         "#6B7280", "#14B8A6", "#8B5CF6", "#EF4444"
     ]
-
+    
     private let weekdays = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"]
-
+    
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: Spacing.lg) {
-
+                    
                     // Prévisualisation
                     previewCard
-
+                    
                     // Nom
                     nameSection
-
+                    
                     // Icône
                     iconSection
-
+                    
                     // Couleur
                     colorSection
-
+                    
                     // Fréquence
                     frequencySection
-
+                    
                     // Rappel
                     reminderSection
-
+                    
                     // Bouton sauvegarder
                     PrimaryButton(
                         label: isEditing ? "Enregistrer" : "Créer l'habitude",
@@ -76,26 +76,26 @@ struct AddEditHabitView: View {
             }
             .background(Color.appBg)
             .navigationTitle(isEditing ? "Modifier l'habitude" : "Nouvelle habitude")
-            #if os(iOS)
+#if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
-            #endif
+#endif
             .toolbar {
-                #if os(iOS)
+#if os(iOS)
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Annuler") { dismiss() }
                         .foregroundStyle(.secondary)
                 }
-                #else
+#else
                 ToolbarItem {
                     Button("Annuler") { dismiss() }
                         .foregroundStyle(.secondary)
                 }
-                #endif
+#endif
             }
             .onAppear { prefillIfEditing() }
         }
     }
-
+    
     // MARK: - Preview Card
     private var previewCard: some View {
         HStack(spacing: Spacing.md) {
@@ -105,7 +105,7 @@ struct AddEditHabitView: View {
                 .frame(width: 48, height: 48)
                 .background(Color(hex: selectedColorHex).opacity(0.15),
                             in: RoundedRectangle(cornerRadius: Radius.md))
-
+            
             VStack(alignment: .leading, spacing: 2) {
                 Text(name.isEmpty ? "Nom de l'habitude" : name)
                     .font(.titleMd)
@@ -114,14 +114,14 @@ struct AddEditHabitView: View {
                     .font(.labelMd)
                     .foregroundStyle(.secondary)
             }
-
+            
             Spacer()
         }
         .padding(Spacing.md)
         .background(Color.cardBg, in: RoundedRectangle(cornerRadius: Radius.lg))
         .padding(.horizontal, Spacing.md)
     }
-
+    
     // MARK: - Nom
     private var nameSection: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -133,7 +133,7 @@ struct AddEditHabitView: View {
                 .padding(.horizontal, Spacing.md)
         }
     }
-
+    
     // MARK: - Icône
     private var iconSection: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -149,8 +149,8 @@ struct AddEditHabitView: View {
                             .frame(width: 38, height: 38)
                             .background(
                                 selectedIcon == icon
-                                    ? Color(hex: selectedColorHex).opacity(0.15)
-                                    : Color.cardBg,
+                                ? Color(hex: selectedColorHex).opacity(0.15)
+                                : Color.cardBg,
                                 in: RoundedRectangle(cornerRadius: Radius.sm)
                             )
                             .overlay(
@@ -163,7 +163,7 @@ struct AddEditHabitView: View {
             .padding(.horizontal, Spacing.md)
         }
     }
-
+    
     // MARK: - Couleur
     private var colorSection: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -191,12 +191,12 @@ struct AddEditHabitView: View {
             .padding(.horizontal, Spacing.md)
         }
     }
-
+    
     // MARK: - Fréquence
     private var frequencySection: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             SectionHeader(title: "Fréquence")
-
+            
             VStack(spacing: Spacing.xs) {
                 frequencyOption(label: "Tous les jours", value: "daily")
                 frequencyOption(label: "Jours de semaine (lun-ven)", value: "weekdays")
@@ -206,7 +206,7 @@ struct AddEditHabitView: View {
             .padding(Spacing.sm)
             .background(Color.cardBg, in: RoundedRectangle(cornerRadius: Radius.lg))
             .padding(.horizontal, Spacing.md)
-
+            
             // Sélecteur jours personnalisé
             if frequency == "custom" {
                 HStack(spacing: Spacing.xs) {
@@ -238,7 +238,7 @@ struct AddEditHabitView: View {
             }
         }
     }
-
+    
     private func frequencyOption(label: String, value: String) -> some View {
         Button {
             frequency = value
@@ -258,18 +258,18 @@ struct AddEditHabitView: View {
             .padding(Spacing.sm)
         }
     }
-
+    
     // MARK: - Rappel
     private var reminderSection: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             SectionHeader(title: "Rappel")
-
+            
             VStack(spacing: Spacing.xs) {
                 Toggle("Activer un rappel", isOn: $hasReminder.animation())
                     .font(.bodyMd)
                     .tint(Color(hex: selectedColorHex))
                     .padding(Spacing.md)
-
+                
                 if hasReminder {
                     Divider()
                     DatePicker("Heure du rappel", selection: $reminderTime, displayedComponents: .hourAndMinute)
@@ -282,15 +282,16 @@ struct AddEditHabitView: View {
             .padding(.horizontal, Spacing.md)
         }
     }
-
+    
     // MARK: - Actions
     private func save() {
         let reminder = hasReminder ? reminderTime : nil
-
+        let trimmedName = name.trimmingCharacters(in: .whitespaces)
+        
         if let habit = habitToEdit {
             viewModel.updateHabit(
                 habit,
-                name: name.trimmingCharacters(in: .whitespaces),
+                name: trimmedName,
                 icon: selectedIcon,
                 colorHex: selectedColorHex,
                 frequency: frequency,
@@ -299,7 +300,7 @@ struct AddEditHabitView: View {
             )
         } else {
             viewModel.addHabit(
-                name: name.trimmingCharacters(in: .whitespaces),
+                name: trimmedName,
                 icon: selectedIcon,
                 colorHex: selectedColorHex,
                 frequency: frequency,
@@ -309,7 +310,7 @@ struct AddEditHabitView: View {
         }
         dismiss()
     }
-
+    
     private func prefillIfEditing() {
         guard let habit = habitToEdit else { return }
         name = habit.name
@@ -322,7 +323,7 @@ struct AddEditHabitView: View {
             reminderTime = reminder
         }
     }
-
+    
     private func applyFrequencyPreset(_ value: String) {
         switch value {
         case "daily":    targetDays = [1,2,3,4,5,6,7]
@@ -331,7 +332,7 @@ struct AddEditHabitView: View {
         default: break
         }
     }
-
+    
     private var frequencyLabel: String {
         switch frequency {
         case "daily":    return "Tous les jours"

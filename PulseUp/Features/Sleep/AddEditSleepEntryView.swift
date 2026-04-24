@@ -250,6 +250,7 @@ struct AddEditEnergyView: View {
                                   ? nil : note
                         )
                         dismiss()
+                   
                     }
                 }
                 .padding(.bottom, Spacing.xl)

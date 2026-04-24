@@ -65,7 +65,15 @@ struct SettingsView: View {
                             label: "Apple HealthKit"
                         )
                     }
-                }
+                    NavigationLink {
+                        ExportView()
+                    } label: {
+                        settingsRow(
+                            icon: "square.and.arrow.up.fill",
+                            color: .scoreHigh,
+                            label: "Exporter mes données"
+                        )
+                    }                }
 
                 // Catégories actives
                 if let profile {

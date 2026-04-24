@@ -9,7 +9,7 @@ struct PulseUpApp: App {
 
     init() {
         do {
-            container = try ModelContainer(for:
+            let schema = Schema([
                 UserProfile.self,
                 Habit.self,
                 HabitLog.self,
@@ -17,13 +17,22 @@ struct PulseUpApp: App {
                 SleepEntry.self,
                 EnergyEntry.self,
                 TaskEntry.self,
-                DailyScore.self
+                DailyScore.self,
+                Badge.self
+            ])
+            let config = ModelConfiguration(
+                schema: schema,
+                isStoredInMemoryOnly: false
+            )
+            container = try ModelContainer(
+                for: schema,
+                configurations: config
             )
             appEnvironment = AppEnvironment(
                 modelContext: container.mainContext
             )
         } catch {
-            fatalError("Impossible de créer le ModelContainer: \(error)")
+            fatalError("ModelContainer error: \(error)")
         }
     }
 
